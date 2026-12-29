@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据分析作品集 · T0705-314</title>
+<meta name="description" content="应用统计硕士在读。用 SQL、Python 和 R 研究顾客复购、配送时效、骑行需求和新能源股票的分类模型。在线查看分析过程和源码。">
+<meta name="theme-color" content="#142e3c">
+<style>
+:root{color-scheme:light;--ink:#142e3c;--muted:#506777;--teal:#006d61;--line:#dbe3e3}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:var(--ink);background:#f6f6f1;line-height:1.6;font-variant-numeric:tabular-nums}
+.wrap{max-width:1092px;width:calc(100% - 76px);margin:auto}
+header{background:var(--ink);color:#fff}
+nav,.row,.links,.filters,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{min-height:65px;border-bottom:1px solid #ffffff30}
+a{color:inherit;text-underline-offset:.28em;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #efa538;outline-offset:4px}
+.mark,.brand{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.brand{font:700 16px "Cascadia Mono",Consolas,monospace;letter-spacing:.04em}
+.brand svg{fill:#88e6cd;width:22px}
+.intro{display:flex;align-items:center;justify-content:space-between;padding:28px 0 35px;gap:20px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(34px,4.3vw,49px);line-height:1.3;letter-spacing:.01em;font-weight:700}
+.intro p{font-size:16px;color:#d3e4ea;max-width:620px;margin-top:10px}
+.stack{display:flex;align-items:center;gap:18px;margin-left:auto}
+.stack span{font:600 17px Consolas,monospace;color:#96ead4}
+.stack span+span{border-left:1px solid #ffffff44;padding-left:18px}
+.filters{padding:24px 0 20px}
+.filters div{display:flex;gap:4px;border-bottom:1px solid #c3d1d1}
+button{font:inherit;font-weight:600;border:0;padding:5px 16px 8px;background:none;color:#536978;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+button:hover{color:var(--teal)}
+.filters p{color:var(--muted);font-size:14px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:14px;padding:21px 26px 19px}
+article[hidden]{display:none}
+.eyebrow,.tools{font-size:13px;font-weight:650}
+.eyebrow{color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";background:var(--accent);width:9px;height:9px;border-radius:50%}
+.tools{color:var(--muted)}
+h2{font-size:26px;line-height:1.3;margin:12px 0 7px;font-weight:700;letter-spacing:-.025em}
+article p{font-size:15px;color:#395365;line-height:1.7;margin:0 0 14px}
+article p b{color:var(--ink);font-weight:650}
+figure{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+figcaption{font-size:13px;color:var(--muted)}
+figure svg{display:block;width:100%;max-height:86px;margin-top:9px;font-size:14px;fill:var(--muted);overflow:visible}
+.links{justify-content:flex-start;gap:20px;margin-top:10px;font-size:14px;font-weight:600}
+.links a.primary{background:var(--accent);color:white;padding:7px 15px;border-radius:6px}
+.primary span{margin-left:10px}
+footer{margin:32px 0 0;padding:17px 0 34px;border-top:1px solid #d0dbdb;color:var(--muted);font-size:13px}
+footer a{font-weight:600;text-decoration:underline}
+@media(max-width:900px){.wrap{width:calc(100% - 44px)}article{padding:18px}.stack{display:none}main{gap:15px}.filters p{display:none}}
+@media(max-width:710px){.wrap{width:calc(100% - 32px)}main{grid-template-columns:1fr}.intro{padding:18px 0 25px}.intro p{font-size:14px;margin-top:7px}nav{min-height:54px}nav,.row{gap:10px}.filters{padding:14px 0}.filters div{width:100%;justify-content:space-between}button{padding:6px 5px;font-size:14px}.filters button{flex:1}article p{font-size:14px}article{padding:16px 18px}h2{font-size:23px}.eyebrow,.tools,figcaption{font-size:12px}.links{margin-top:9px}.mark{font-size:13px}.brand{font-size:14px}figure svg{font-size:15px}footer{margin-top:20px}}
+@media(max-width:360px){article{padding:14px}figcaption{font-size:11px}figure svg{font-size:16px}}
+@media print{.filters,.stack,footer{display:none}body,header{background:white;color:var(--ink)}.intro p{color:var(--muted)}article{break-inside:avoid}.links a.primary{color:var(--ink)}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav aria-label="站点"><a class="brand" href="https://github.com/T0705-314"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M0 11h5v8H0zM7 5h5v14H7zM14 0h5v19h-5z"/></svg>T0705-314</a><a class="mark" href="https://github.com/T0705-314?tab=repositories">GitHub 仓库 ↗</a></nav>
+<div class="intro"><div><h1>数据分析作品集</h1><p>应用统计硕士在读，求职数据分析实习。这里有我的毕业论文和三份 Kaggle 公开数据练习。</p></div>
+<div class="stack"><span>SQL</span><span>Python</span><span>R</span></div></div>
+</div></header>
+<div class="wrap">
+<div class="filters"><div role="group" aria-label="筛选项目">
+<button data-filter="all" aria-pressed="true">全部作品</button>
+<button data-filter="ops" aria-pressed="false">业务分析</button>
+<button data-filter="model" aria-pressed="false">预测建模</button></div>
+<p aria-live="polite" id="count">4 份交互报告，均可在线查看</p></div>
+<main><article data-kind="model" style="--accent:#086b60">
+    <div class="row"><span class="eyebrow">毕业论文</span><a class="tools" href="https://github.com/T0705-314/StockModelMatch" aria-label="新能源股票选模 的 GitHub 源码">R　源码 ↗</a></div>
+    <h2>新能源股票选模</h2>
+    <p>对比 <b>55 只股票</b>上的三种分类模型。在 15 只验证股中，9 只选中最优模型，含 1 只并列。按股平均后，固定使用逻辑回归略胜。</p>
+    <figure><figcaption>指数测试集准确率 · 论文表 5 中的随机森林</figcaption>
+    <svg role="img" aria-label="指数测试集准确率 · 论文表 5 中的随机森林" viewBox="0 0 438 85"><title>指数测试集准确率 · 论文表 5 中的随机森林</title><text x="0" y="26">筛选前</text><rect x="103" y="13" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="13" width="149.60" height="14" rx="3" fill="#77909f"/><text x="433" y="26" text-anchor="end" font-weight="650" fill="#182f3f">61.82%</text><text x="0" y="62">筛选与调参后</text><rect x="103" y="49" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="49" width="169.40" height="14" rx="3" fill="#007867"/><text x="433" y="62" text-anchor="end" font-weight="650" fill="#182f3f">70.00%</text></svg></figure>
+    <div class="links"><a href="https://t0705-314.github.io/StockModelMatch/report.html" class="primary" aria-label="打开新能源股票选模交互报告">查看报告 <span aria-hidden="true">→</span></a>
+    <a href="https://github.com/T0705-314/StockModelMatch/blob/main/docs/methods.md">研究方法</a></div>
+    </article>
+<article data-kind="ops" style="--accent:#7243a3">
+    <div class="row"><span class="eyebrow">Kaggle 练习</span><a class="tools" href="https://github.com/T0705-314/OlistDelivery" aria-label="电商配送与低分评价 的 GitHub 源码">SQL　源码 ↗</a></div>
+    <h2>电商配送与低分评价</h2>
+    <p>分析 Olist 的 <b>99,441 笔订单</b>。约七成有评价的逾期订单在签收前就收到反馈。切换评价时点，看哪些顾客被排除在外。</p>
+    <figure><figcaption>逾期订单低分率 · 1 至 2 星</figcaption>
+    <svg role="img" aria-label="逾期订单低分率 · 1 至 2 星" viewBox="0 0 438 85"><title>逾期订单低分率 · 1 至 2 星</title><text x="0" y="26">全部评价</text><rect x="103" y="13" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="13" width="151.06" height="14" rx="3" fill="#77909f"/><text x="433" y="26" text-anchor="end" font-weight="650" fill="#182f3f">62.42%</text><text x="0" y="62">仅签收后</text><rect x="103" y="49" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="49" width="47.06" height="14" rx="3" fill="#7146a0"/><text x="433" y="62" text-anchor="end" font-weight="650" fill="#182f3f">19.44%</text></svg></figure>
+    <div class="links"><a href="https://t0705-314.github.io/OlistDelivery/" class="primary" aria-label="打开电商配送与低分评价交互报告">查看报告 <span aria-hidden="true">→</span></a>
+    <a href="https://github.com/T0705-314/OlistDelivery/blob/main/sql/metrics.sql">分层 SQL</a></div>
+    </article>
+<article data-kind="ops" style="--accent:#98501b">
+    <div class="row"><span class="eyebrow">Kaggle 练习</span><a class="tools" href="https://github.com/T0705-314/RetailCohorts" aria-label="零售顾客复购 的 GitHub 源码">SQL　源码 ↗</a></div>
+    <h2>零售顾客复购</h2>
+    <p>将 <b>541,909 行交易</b>按顾客和购买日期去重。比较 30、60、90 天复购率，核对同日拆单和观察期不足的影响。</p>
+    <figure><figcaption>固定跟踪 3,368 位顾客 · 累计复购率</figcaption>
+    <svg role="img" aria-label="固定跟踪 3,368 位顾客 · 累计复购率" viewBox="0 0 438 85"><title>固定跟踪 3,368 位顾客 · 累计复购率</title><text x="0" y="16">30 天内</text><rect x="103" y="3" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="3" width="45.05" height="14" rx="3" fill="#77909f"/><text x="433" y="16" text-anchor="end" font-weight="650" fill="#182f3f">18.62%</text><text x="0" y="45">60 天内</text><rect x="103" y="32" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="32" width="83.92" height="14" rx="3" fill="#77909f"/><text x="433" y="45" text-anchor="end" font-weight="650" fill="#182f3f">34.68%</text><text x="0" y="74">90 天内</text><rect x="103" y="61" width="242" height="14" rx="3" fill="#e5ebea"/><rect x="103" y="61" width="109.43" height="14" rx="3" fill="#af5d24"/><text x="433" y="74" text-anchor="end" font-weight="650" fill="#182f3f">45.22%</text></svg></figure>
+    <div class="links"><a href="https://t0705-314.github.io/RetailCohorts/" class="primary" aria-label="打开零售顾客复购交互报告">查看报告 <span aria-hidden="true">→</span></a>
+    <a href="https://github.com/T0705-314/RetailCohorts/blob/main/sql/02_windows.sql">窗口 SQL</a></div>
+    </article>
+<article data-kind="model" style="--accent:#2155aa">
+    <div class="row"><span class="eyebrow">Kaggle 练习</span><a class="tools" href="https://github.com/T0705-314/BikeDemandLab" aria-label="共享单车需求预测 的 GitHub 源码">Python　源码 ↗</a></div>
+    <h2>共享单车需求预测</h2>
+    <p>每周一预测未来 7 天的骑行量。相比近四周同日均值，岭回归日均绝对误差降低 <b>5.62%</b>，在 52 周中有 29 周表现更好。</p>
+    <figure><figcaption>每周误差差额 · 蓝色为岭回归误差更小</figcaption>
+    <svg role="img" aria-label="每周误差差额 · 蓝色为岭回归误差更小" viewBox="0 0 438 85"><title>每周误差差额 · 蓝色为岭回归误差更小</title><line x1="0" y1="46" x2="436" y2="46" stroke="#abbec4" stroke-width="1"/><rect x="0.00" y="46.00" width="6.37" height="13.06" fill="#b85d30"/><rect x="8.38" y="46.00" width="6.37" height="15.20" fill="#b85d30"/><rect x="16.77" y="46.00" width="6.37" height="24.32" fill="#b85d30"/><rect x="25.15" y="46.00" width="6.37" height="21.64" fill="#b85d30"/><rect x="33.54" y="46.00" width="6.37" height="6.92" fill="#b85d30"/><rect x="41.92" y="46.00" width="6.37" height="14.97" fill="#b85d30"/><rect x="50.31" y="45.40" width="6.37" height="0.75" fill="#275caf"/><rect x="58.69" y="41.05" width="6.37" height="4.95" fill="#275caf"/><rect x="67.08" y="27.65" width="6.37" height="18.35" fill="#275caf"/><rect x="75.46" y="20.18" width="6.37" height="25.82" fill="#275caf"/><rect x="83.85" y="9.63" width="6.37" height="36.37" fill="#275caf"/><rect x="92.23" y="2.22" width="6.37" height="43.78" fill="#275caf"/><rect x="100.62" y="14.12" width="6.37" height="31.88" fill="#275caf"/><rect x="109.00" y="18.46" width="6.37" height="27.54" fill="#275caf"/><rect x="117.38" y="46.00" width="6.37" height="4.65" fill="#b85d30"/><rect x="125.77" y="42.67" width="6.37" height="3.33" fill="#275caf"/><rect x="134.15" y="23.58" width="6.37" height="22.42" fill="#275caf"/><rect x="142.54" y="30.29" width="6.37" height="15.71" fill="#275caf"/><rect x="150.92" y="33.70" width="6.37" height="12.30" fill="#275caf"/><rect x="159.31" y="33.62" width="6.37" height="12.38" fill="#275caf"/><rect x="167.69" y="46.00" width="6.37" height="25.04" fill="#b85d30"/><rect x="176.08" y="43.50" width="6.37" height="2.50" fill="#275caf"/><rect x="184.46" y="12.66" width="6.37" height="33.34" fill="#275caf"/><rect x="192.85" y="38.04" width="6.37" height="7.96" fill="#275caf"/><rect x="201.23" y="46.00" width="6.37" height="7.70" fill="#b85d30"/><rect x="209.62" y="29.23" width="6.37" height="16.77" fill="#275caf"/><rect x="218.00" y="46.00" width="6.37" height="10.30" fill="#b85d30"/><rect x="226.38" y="46.00" width="6.37" height="5.87" fill="#b85d30"/><rect x="234.77" y="41.81" width="6.37" height="4.19" fill="#275caf"/><rect x="243.15" y="40.72" width="6.37" height="5.28" fill="#275caf"/><rect x="251.54" y="40.51" width="6.37" height="5.49" fill="#275caf"/><rect x="259.92" y="46.00" width="6.37" height="12.97" fill="#b85d30"/><rect x="268.31" y="40.10" width="6.37" height="5.90" fill="#275caf"/><rect x="276.69" y="46.00" width="6.37" height="8.42" fill="#b85d30"/><rect x="285.08" y="46.00" width="6.37" height="21.84" fill="#b85d30"/><rect x="293.46" y="25.50" width="6.37" height="20.50" fill="#275caf"/><rect x="301.85" y="46.00" width="6.37" height="11.62" fill="#b85d30"/><rect x="310.23" y="46.00" width="6.37" height="4.17" fill="#b85d30"/><rect x="318.62" y="46.00" width="6.37" height="4.07" fill="#b85d30"/><rect x="327.00" y="46.00" width="6.37" height="17.71" fill="#b85d30"/><rect x="335.38" y="36.66" width="6.37" height="9.34" fill="#275caf"/><rect x="343.77" y="46.00" width="6.37" height="6.32" fill="#b85d30"/><rect x="352.15" y="46.00" width="6.37" height="30.81" fill="#b85d30"/><rect x="360.54" y="22.91" width="6.37" height="23.09" fill="#275caf"/><rect x="368.92" y="17.74" width="6.37" height="28.26" fill="#275caf"/><rect x="377.31" y="10.69" width="6.37" height="35.31" fill="#275caf"/><rect x="385.69" y="5.66" width="6.37" height="40.34" fill="#275caf"/><rect x="394.08" y="46.00" width="6.37" height="11.61" fill="#b85d30"/><rect x="402.46" y="46.00" width="6.37" height="1.43" fill="#b85d30"/><rect x="410.85" y="43.51" width="6.37" height="2.49" fill="#275caf"/><rect x="419.23" y="46.00" width="6.37" height="19.89" fill="#b85d30"/><rect x="427.62" y="27.11" width="6.37" height="18.89" fill="#275caf"/></svg></figure>
+    <div class="links"><a href="https://t0705-314.github.io/BikeDemandLab/" class="primary" aria-label="打开共享单车需求预测交互报告">查看报告 <span aria-hidden="true">→</span></a>
+    <a href="https://github.com/T0705-314/BikeDemandLab/blob/main/tests/test_forecast.py">验证测试</a></div>
+    </article></main>
+<footer><p>公开练习使用 AI 辅助开发。每份报告都附数据来源、计算方法和适用范围。</p><a href="https://github.com/T0705-314">GitHub 个人主页 ↗</a></footer>
+</div>
+<script>
+const art=Array.from(document.querySelectorAll("article"));
+const buttons=Array.from(document.querySelectorAll("[data-filter]"));
+buttons.forEach(button=>button.addEventListener("click",()=>{
+ const kind=button.dataset.filter;
+ for (const node of art) node.hidden=kind!=="all" && kind!==node.dataset.kind;
+ buttons.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
+ document.getElementById("count").textContent=art.filter(node=>!node.hidden).length+" 份交互报告，均可在线查看";
+}));
+</script>
+</body>
+</html>
